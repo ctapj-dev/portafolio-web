@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Técnico | Ingeniería en Informática y Ciberseguridad</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Cabecera superior -->
+    <header class="cabecera">
+      <div class="titulo-bloque">
+        <h1>Carlos Tapia</h1>
+        <p class="subtitulo">Ingeniería en Informática y Ciberseguridad · Operaciones SOC &amp; Arquitectura Cloud</p>
+      </div>
+      <nav class="acciones-top">
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn-borde">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-texto">LinkedIn</a>
+      </nav>
+    </header>
+
+    <!-- Barra de búsqueda y filtros -->
+    <section class="controles">
+      <input type="text" id="buscador" class="barra-busqueda" placeholder="Filtrar proyectos por tecnología (ej. OCI, Python, JumpServer, QRadar)...">
+      <div class="filtros">
+        <button class="chip activo" data-filtro="todos">Todos</button>
+        <button class="chip" data-filtro="infraestructura">Infraestructura &amp; PAM</button>
+        <button class="chip" data-filtro="automatizacion">Automatización &amp; Python</button>
+        <button class="chip" data-filtro="defensivo">SOC &amp; Zero Trust</button>
+      </div>
+    </section>
+
+    <hr class="divisor">
+
+    <!-- Grilla de proyectos (esqueleto inicial) -->
+    <main class="grilla-proyectos" id="grilla">
+      <article class="tarjeta" data-categoria="infraestructura">
+        <div class="tarjeta-icono">PAM</div>
+        <h2>Bastión PAM con JumpServer en OCI</h2>
+        <p>Arquitectura de acceso privilegiado sin VPN sobre Oracle Cloud con rotación automatizada de credenciales post-sesión.</p>
+        <div class="tarjeta-pie">
+          <span class="etiqueta">OCI · JumpServer · Python</span>
+          <span class="estado desarrollo">En desarrollo</span>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="automatizacion">
+        <div class="tarjeta-icono">PY</div>
+        <h2>Automatización de Reportes SIEM</h2>
+        <p>Pipeline en Python para normalización estructural y saneamiento de informes operativos extraídos desde QRadar.</p>
+        <div class="tarjeta-pie">
+          <span class="etiqueta">Python · QRadar</span>
+          <span class="estado borrador">Esqueleto</span>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="defensivo">
+        <div class="tarjeta-icono">ZT</div>
+        <h2>Políticas DNS &amp; Zero Trust</h2>
+        <p>Bloqueo preventivo de dominios recién registrados y segmentación de tráfico mediante Cloudflare Zero Trust.</p>
+        <div class="tarjeta-pie">
+          <span class="etiqueta">Cloudflare · DNS</span>
+          <span class="estado borrador">Esqueleto</span>
+        </div>
+      </article>
+
+      <!-- Tarjetas placeholder estilo skeleton para futuros proyectos -->
+      <article class="tarjeta skeleton" aria-hidden="true">
+        <div class="sk-caja"></div>
+        <div class="sk-linea larga"></div>
+        <div class="sk-linea corta"></div>
+      </article>
+
+      <article class="tarjeta skeleton" aria-hidden="true">
+        <div class="sk-caja"></div>
+        <div class="sk-linea larga"></div>
+        <div class="sk-linea corta"></div>
+      </article>
+
+      <article class="tarjeta skeleton" aria-hidden="true">
+        <div class="sk-caja"></div>
+        <div class="sk-linea larga"></div>
+        <div class="sk-linea corta"></div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    // Filtrado rápido en cliente sin dependencias
+    const chips = document.querySelectorAll('.chip');
+    const tarjetas = document.querySelectorAll('.tarjeta:not(.skeleton)');
+    const buscador = document.getElementById('buscador');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('activo'));
+        chip.classList.add('activo');
+        const cat = chip.dataset.filtro;
+        tarjetas.forEach(t => {
+          t.style.display = (cat === 'todos' || t.dataset.categoria === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    buscador.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      tarjetas.forEach(t => {
+        t.style.display = t.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

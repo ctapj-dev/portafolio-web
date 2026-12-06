@@ -1,0 +1,234 @@
+:root {
+  --bg-base: #050507;
+  --grid-linea: rgba(255, 255, 255, 0.04);
+  --superficie: #141820;
+  --superficie-hover: #1b202b;
+  --borde: #262c3a;
+  --texto-principal: #f3f4f6;
+  --texto-secundario: #9ca3af;
+  --acento: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  /* Patrón de cuadrícula idéntico a la imagen de referencia */
+  background-image:
+    linear-gradient(to right, var(--grid-linea) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-linea) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--texto-principal);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cabecera h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.acciones-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-borde {
+  border: 1px solid var(--borde);
+  background: rgba(20, 24, 32, 0.7);
+  color: var(--texto-principal);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+}
+
+.btn-borde:hover {
+  border-color: var(--texto-secundario);
+}
+
+.btn-texto {
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.btn-texto:hover {
+  text-decoration: underline;
+}
+
+/* Barra de búsqueda y chips */
+.controles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.barra-busqueda {
+  width: 100%;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: var(--texto-principal);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.barra-busqueda:focus {
+  border-color: var(--acento);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  color: var(--texto-secundario);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip.activo, .chip:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-secundario);
+}
+
+.divisor {
+  border: 0;
+  border-top: 1px solid var(--borde);
+  margin: 1.5rem 0 2rem;
+}
+
+/* Grilla y Tarjetas */
+.grilla-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.tarjeta:not(.skeleton):hover {
+  background-color: var(--superficie-hover);
+  transform: translateY(-2px);
+}
+
+.tarjeta-icono {
+  width: 40px;
+  height: 40px;
+  background-color: #1f2633;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--acento);
+}
+
+.tarjeta h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tarjeta p {
+  font-size: 0.875rem;
+  color: var(--texto-secundario);
+}
+
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.75rem;
+}
+
+.etiqueta {
+  font-family: monospace;
+  color: var(--texto-secundario);
+}
+
+.estado {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: #1f2633;
+}
+
+/* Bloques Skeleton (como en la captura) */
+.skeleton {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sk-caja {
+  width: 40px;
+  height: 40px;
+  background: #1f2633;
+  border-radius: 6px;
+}
+
+.sk-linea {
+  height: 12px;
+  background: #1f2633;
+  border-radius: 4px;
+}
+
+.sk-linea.larga { width: 80%; }
+.sk-linea.corta { width: 45%; }
+
+@media (max-width: 640px) {
+  .cabecera {
+    flex-direction: column;
+  }
+}

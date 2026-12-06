@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso de Estudio | Carlos Tapia</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .navegacion-volver { margin-bottom: 1.5rem; display: inline-block; color: var(--texto-secundario); text-decoration: none; font-size: 0.9rem; }
+    .navegacion-volver:hover { color: var(--texto-principal); }
+    .meta-proyecto { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 2rem; font-family: monospace; font-size: 0.85rem; color: var(--texto-secundario); }
+    .contenido-articulo { background-color: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contenido-articulo h2 { font-size: 1.25rem; border-bottom: 1px solid var(--borde); padding-bottom: 0.5rem; }
+    .caja-diagrama { border: 1px dashed var(--borde); border-radius: 6px; padding: 3rem 1rem; text-align: center; color: var(--texto-secundario); font-family: monospace; font-size: 0.85rem; }
+    pre { background-color: #0b0d12; border: 1px solid var(--borde); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <a href="../index.html" class="navegacion-volver">← Volver al índice de proyectos</a>
+
+    <header>
+      <h1>Bastión PAM con JumpServer en OCI</h1>
+      <div class="meta-proyecto">
+        <span>ESTADO: En desarrollo</span>
+        <span>STACK: OCI · JumpServer · Python · Ubuntu/Windows</span>
+        <span>REPOSITORIO: [Enlace privado hasta publicación]</span>
+      </div>
+    </header>
+
+    <article class="contenido-articulo">
+      <section>
+        <h2>1. Problema y Alcance</h2>
+        <p>Espacio reservado para describir la brecha de seguridad (exposición de accesos privilegiados, riesgos de VPN tradicionales y ventanas de exposición de credenciales).</p>
+      </section>
+
+      <section>
+        <h2>2. Arquitectura de Red y Seguridad</h2>
+        <div class="caja-diagrama">[ Espacio reservado para diagrama de red VCN / Subredes aisladas / Flujo HTML5 ]</div>
+      </section>
+
+      <section>
+        <h2>3. Automatización Post-Sesión (Snippet de ejemplo)</h2>
+        <pre><code># Ejemplo de estructura para rotación de credenciales vía API/Webhook
+def rotar_credencial_objetivo(asset_id: str, token: str) -> bool:
+    # Lógica de invocación a endpoint de rotación inmediata
+    return True</code></pre>
+      </section>
+
+      <section>
+        <h2>4. Controles Aplicados y Resultados</h2>
+        <p>Espacio reservado para detallar MFA, filtros de comandos, auditoría de sesiones y métricas de cierre de ventana de exposición.</p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
