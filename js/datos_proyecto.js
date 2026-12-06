@@ -8,7 +8,7 @@ const PROYECTOS = [
       "Bastión de acceso privilegiado VPNless para PyMEs, desplegado en Azure e integrado con rotación post-sesión y permisos JIT.",
     stack: "Azure · JumpServer · Python",
     estado: "En desarrollo",
-    url: "casos/plantilla_casos.html"
+    url: "proyectos/clavecero.html"
   },
   {
     id: "automatizacion_siem",
@@ -19,7 +19,7 @@ const PROYECTOS = [
       "Pipeline en Python para normalización estructural y saneamiento de informes operativos extraídos desde QRadar.",
     stack: "Python · QRadar",
     estado: "Esqueleto",
-    url: "casos/plantilla_casos.html"
+    url: "proyectos/plantilla_proyecto.html"
   },
   {
     id: "politicas_zero_trust",
@@ -30,6 +30,6 @@ const PROYECTOS = [
       "Bloqueo preventivo de dominios recién registrados y segmentación de tráfico mediante Cloudflare Zero Trust.",
     stack: "Cloudflare · DNS",
     estado: "Esqueleto",
-    url: "casos/plantilla_casos.html"
+    url: "proyectos/plantilla_proyecto.html"
   }
 ];

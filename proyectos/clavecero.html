@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClaveCero | Caso de estudio</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .navegacion-volver {
+      color: var(--texto-secundario);
+      display: inline-block;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+    }
+
+    .navegacion-volver:hover {
+      color: var(--texto-principal);
+    }
+
+    .meta-proyecto {
+      color: var(--texto-secundario);
+      display: flex;
+      flex-wrap: wrap;
+      font-family: monospace;
+      font-size: 0.85rem;
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .contenido-articulo {
+      background-color: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .contenido-articulo h2 {
+      border-bottom: 1px solid var(--borde);
+      font-size: 1.25rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .contenido-articulo p,
+    .contenido-articulo li {
+      color: var(--texto-secundario);
+    }
+
+    .contenido-articulo ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-left: 1.25rem;
+    }
+
+    .caja-diagrama {
+      border: 1px dashed var(--borde);
+      border-radius: 6px;
+      color: var(--texto-secundario);
+      font-family: monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <a href="../index.html" class="navegacion-volver">
+      ← Volver al índice de proyectos
+    </a>
+
+    <header>
+      <h1>ClaveCero: Bastión PAM con JumpServer</h1>
+
+      <div class="meta-proyecto">
+        <span>ESTADO: PoC en evolución</span>
+        <span>STACK: Azure · JumpServer CE · Python · Docker</span>
+        <span>REPOSITORIO: Privado</span>
+      </div>
+    </header>
+
+    <article class="contenido-articulo">
+      <section>
+        <h2>1. Problema y alcance</h2>
+        <p>
+          ClaveCero aborda la administración de accesos privilegiados en
+          pequeñas y medianas empresas que requieren controlar sesiones
+          administrativas sin depender de una VPN tradicional ni exponer
+          contraseñas a los operadores.
+        </p>
+        <p>
+          La prueba de concepto considera entre dos y cinco operadores, hasta
+          diez sesiones simultáneas y un conjunto acotado de activos críticos
+          Linux, Windows y bases de datos.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Arquitectura propuesta</h2>
+
+        <div class="caja-diagrama">
+          Operador autorizado<br>
+          ↓<br>
+          Portal web de acceso privilegiado<br>
+          ↓<br>
+          Bastión JumpServer en Azure<br>
+          ↓<br>
+          Activos críticos aislados
+        </div>
+
+        <p>
+          La solución centraliza la mediación, auditoría y trazabilidad de
+          sesiones privilegiadas mediante JumpServer Community Edition sobre
+          infraestructura Azure. Los activos de destino permanecen aislados
+          del acceso administrativo directo.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Valor técnico agregado</h2>
+        <p>
+          El foco de ingeniería no es solamente desplegar una plataforma PAM.
+          ClaveCero incorpora automatización propia en Python para extender
+          capacidades relevantes para una PyME.
+        </p>
+
+        <ul>
+          <li>Rotación de credenciales después del cierre de la última sesión activa.</li>
+          <li>Control de concurrencia para evitar rotaciones prematuras.</li>
+          <li>Base de trabajo para permisos Just-In-Time con expiración controlada.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Validación inicial</h2>
+        <p>
+          En una prueba controlada con dos operadores concurrentes sobre una
+          misma cuenta Linux, la rotación se difirió mientras existían sesiones
+          activas y se ejecutó una sola vez tras el cierre de la última sesión.
+          El tiempo de sincronización observado fue inferior a un segundo,
+          frente a una meta operativa de menos de cinco minutos.
+        </p>
+        <p>
+          Las configuraciones, identificadores de activos y evidencias
+          operativas detalladas se mantienen fuera de esta versión pública para
+          proteger la seguridad del entorno.
+        </p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>

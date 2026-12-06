@@ -14,6 +14,6 @@ portafolio-web/
 ├── css/
 │   └── estilos.css         # Estilos globales
 ├── js/
-│   └── datos_casos.js      # Catálogo de proyectos (en preparación)
-└── casos/
-    └── plantilla_casos.html # Base para fichas de caso
+│   └── datos_proyecto.js      # Catálogo de proyectos (en preparación)
+└── proyectos/
+    └── plantilla_proyecto.html # Base para fichas de proyectos
