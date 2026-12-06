@@ -38,6 +38,9 @@ function obtenerProyectosFiltrados() {
 }
 
 function crearTarjeta(proyecto) {
+  const estadoNormalizado = normalizarTexto(proyecto.estado)
+    .replaceAll(" ", "-");
+
   return `
     <a class="tarjeta tarjeta-enlace" href="${proyecto.url}">
       <div class="tarjeta-icono">${escaparHtml(proyecto.sigla)}</div>
@@ -45,7 +48,9 @@ function crearTarjeta(proyecto) {
       <p>${escaparHtml(proyecto.resumen)}</p>
       <div class="tarjeta-pie">
         <span class="etiqueta">${escaparHtml(proyecto.stack)}</span>
-        <span class="estado">${escaparHtml(proyecto.estado)}</span>
+        <span class="estado" data-estado="${estadoNormalizado}">
+          ${escaparHtml(proyecto.estado)}
+        </span>
       </div>
     </a>
   `;
