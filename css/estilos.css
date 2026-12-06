@@ -232,3 +232,21 @@ body {
     flex-direction: column;
   }
 }
+
+.tarjeta-enlace {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tarjeta-enlace:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+  color: var(--texto-secundario);
+  padding: 2rem 0;
+  text-align: center;
+}

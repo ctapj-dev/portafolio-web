@@ -34,81 +34,11 @@
     <hr class="divisor">
 
     <!-- Grilla de proyectos (esqueleto inicial) -->
-    <main class="grilla-proyectos" id="grilla">
-      <article class="tarjeta" data-categoria="infraestructura">
-        <div class="tarjeta-icono">PAM</div>
-        <h2>Bastión PAM con JumpServer en OCI</h2>
-        <p>Arquitectura de acceso privilegiado sin VPN sobre Oracle Cloud con rotación automatizada de credenciales post-sesión.</p>
-        <div class="tarjeta-pie">
-          <span class="etiqueta">OCI · JumpServer · Python</span>
-          <span class="estado desarrollo">En desarrollo</span>
-        </div>
-      </article>
+    <main class="grilla-proyectos" id="grilla" aria-live="polite"></main>
 
-      <article class="tarjeta" data-categoria="automatizacion">
-        <div class="tarjeta-icono">PY</div>
-        <h2>Automatización de Reportes SIEM</h2>
-        <p>Pipeline en Python para normalización estructural y saneamiento de informes operativos extraídos desde QRadar.</p>
-        <div class="tarjeta-pie">
-          <span class="etiqueta">Python · QRadar</span>
-          <span class="estado borrador">Esqueleto</span>
-        </div>
-      </article>
-
-      <article class="tarjeta" data-categoria="defensivo">
-        <div class="tarjeta-icono">ZT</div>
-        <h2>Políticas DNS &amp; Zero Trust</h2>
-        <p>Bloqueo preventivo de dominios recién registrados y segmentación de tráfico mediante Cloudflare Zero Trust.</p>
-        <div class="tarjeta-pie">
-          <span class="etiqueta">Cloudflare · DNS</span>
-          <span class="estado borrador">Esqueleto</span>
-        </div>
-      </article>
-
-      <!-- Tarjetas placeholder estilo skeleton para futuros proyectos -->
-      <article class="tarjeta skeleton" aria-hidden="true">
-        <div class="sk-caja"></div>
-        <div class="sk-linea larga"></div>
-        <div class="sk-linea corta"></div>
-      </article>
-
-      <article class="tarjeta skeleton" aria-hidden="true">
-        <div class="sk-caja"></div>
-        <div class="sk-linea larga"></div>
-        <div class="sk-linea corta"></div>
-      </article>
-
-      <article class="tarjeta skeleton" aria-hidden="true">
-        <div class="sk-caja"></div>
-        <div class="sk-linea larga"></div>
-        <div class="sk-linea corta"></div>
-      </article>
-    </main>
   </div>
 
-  <script>
-    // Filtrado rápido en cliente sin dependencias
-    const chips = document.querySelectorAll('.chip');
-    const tarjetas = document.querySelectorAll('.tarjeta:not(.skeleton)');
-    const buscador = document.getElementById('buscador');
-
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('activo'));
-        chip.classList.add('activo');
-        const cat = chip.dataset.filtro;
-        tarjetas.forEach(t => {
-          t.style.display = (cat === 'todos' || t.dataset.categoria === cat) ? 'flex' : 'none';
-        });
-      });
-    });
-
-    buscador.addEventListener('input', e => {
-      const q = e.target.value.toLowerCase();
-      tarjetas.forEach(t => {
-        t.style.display = t.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
-      });
-    });
-  </script>
+  <script src="js/datos_casos.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
