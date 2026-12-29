@@ -69,8 +69,8 @@ export const perfil = {
 
 export const enlaces = {
   github: 'https://github.com/ctapj-dev',
-  /** Pegar aquí la URL completa del perfil. Mientras esté vacío, el enlace no aparece en el sitio. */
-  linkedin: '',
+  /** URL completa del perfil. Si se deja vacío, el enlace no aparece en el sitio. */
+  linkedin: 'https://www.linkedin.com/in/ctapia-cybersec',
 };
 
 /** Enlaces externos con URL definida, en orden de aparición. */

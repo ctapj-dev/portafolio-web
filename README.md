@@ -8,7 +8,7 @@ Vitrina técnica personal donde documento mis proyectos, laboratorios y automati
 
 Todo el texto, las certificaciones, los proyectos y los enlaces están en [`src/data/profile.ts`](src/data/profile.ts).
 
-- **LinkedIn:** pegar la URL en `enlaces.linkedin`. Mientras esté vacío, el enlace no aparece.
+- **LinkedIn:** la URL está en `enlaces.linkedin`. Si se deja vacía, el enlace no aparece.
 - **Proyecto nuevo:** agregar un objeto a `proyectos`. La portada, su página y el sitemap se generan solos.
 - **Repositorio de un proyecto:** el enlace se muestra al cambiar `repositorio.publico` a `true`.
 - **Dominio propio:** cambiar `sitio.origen` y dejar `sitio.base` en `'/'`.
