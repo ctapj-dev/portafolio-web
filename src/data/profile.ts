@@ -32,6 +32,8 @@ export interface Proyecto {
 }
 
 export interface GrupoCredenciales {
+  /** Dominio que agrupa las credenciales en la portada. */
+  area: string;
   emisor: string;
   credenciales: { nombre: string; emitida?: string; vence?: string; url: string }[];
 }
@@ -42,24 +44,26 @@ export const sitio = {
   base: '/portafolio-web',
   titulo: 'Carlos Tapia | Ciberseguridad, SOC y automatización',
   descripcion:
-    'Proyectos, laboratorios y automatizaciones de ciberseguridad de Carlos Tapia, analista SOC N1: acceso privilegiado (PAM), Darktrace, Python y Azure.',
+    'Proyectos, laboratorios y automatizaciones de ciberseguridad de Carlos Tapia, analista SOC N1 especialista en Darktrace: acceso privilegiado (PAM), respuesta a incidentes, Python y Azure.',
 };
 
 export const perfil = {
   nombre: 'Carlos Tapia',
   usuario: 'ctapj-dev',
   rol: 'Analista de Ciberseguridad SOC N1',
+  especialidad: 'Especialista en Darktrace',
   presentacion:
-    'Trabajo en monitoreo y respuesta a incidentes. Aquí documento los proyectos, laboratorios y automatizaciones que construyo.',
+    'Monitoreo, investigo y respondo a incidentes con Darktrace. Aquí documento los proyectos, laboratorios y automatizaciones que construyo.',
   experiencia: {
     titulo: 'Operación SOC',
     periodo: '2 años de experiencia',
-    funciones: [
-      'Monitoreo continuo SIEM/XDR con Darktrace e IBM QRadar',
-      'Triage de alertas',
-      'Respuesta a incidentes',
-      'Gestión de tickets y alertas',
-    ],
+    principal: {
+      titulo: 'Darktrace, mi especialidad',
+      detalle:
+        'Monitoreo continuo, investigación y respuesta con Threat Visualizer, Cyber AI Analyst y Darktrace Email.',
+    },
+    funciones: ['Triage de alertas y respuesta a incidentes', 'Gestión de tickets y alertas'],
+    apoyo: 'IBM QRadar: reportes y apoyo operativo.',
   },
   formacion: [
     {
@@ -71,6 +75,7 @@ export const perfil = {
   /** Fechas en DD/MM/AAAA. `emitida` y `vence` son opcionales. */
   certificaciones: [
     {
+      area: 'Seguridad ofensiva / Ethical hacking',
       emisor: 'INE Security',
       credenciales: [
         {
@@ -80,6 +85,7 @@ export const perfil = {
       ],
     },
     {
+      area: 'Blue team / SOC',
       emisor: 'Darktrace',
       credenciales: [
         {
@@ -103,6 +109,7 @@ export const perfil = {
       ],
     },
     {
+      area: 'Redes y fundamentos de seguridad',
       emisor: 'Cisco Networking Academy',
       credenciales: [
         {
@@ -200,9 +207,9 @@ export const proyectos: Proyecto[] = [
               'Detecta permisos vencidos, pide cerrar sus sesiones, comprueba el cierre y recién entonces revoca. Cada paso queda registrado.',
           },
           {
-            nombre: 'Retención de grabaciones',
+            nombre: 'Retención anual de grabaciones',
             detalle:
-              'Copia las grabaciones a Azure Blob Storage con huella SHA-256, sin duplicados y con un manifiesto por ejecución. La programación diaria está preparada, pero aún no se habilita.',
+              'JumpServer Community ya graba las sesiones. Esta capa busca automatizar su conservación por 12 meses: las copia a Azure Blob Storage con huella SHA-256 y un manifiesto por ejecución. El temporizador diario está preparado y pendiente de activación.',
           },
           {
             nombre: 'Panel operacional con heartbeat',
@@ -269,8 +276,8 @@ export const proyectos: Proyecto[] = [
     tipo: 'Automatización',
     estado: 'En uso',
     resumen:
-      'Convierte un recorte de alerta de Darktrace en un ticket listo para revisar, sin quitarle al analista la última palabra.',
-    nota: 'Herramienta personal de turno. Los ejemplos de esta página usan datos ficticios.',
+      'Herramienta personal que convierte un recorte de alerta de Darktrace en un ticket listo para revisar, sin quitarle al analista la última palabra.',
+    nota: 'Hecha a medida para mi flujo de trabajo diario en el SOC. No es un producto genérico ni comercial. Los ejemplos de esta página usan datos ficticios.',
     rol: 'Diseño y desarrollo.',
     stack: ['Gemini', 'Google Apps Script', 'Google Docs', 'Gmail', 'JSON', 'Darktrace'],
     diagrama: 'ticket',

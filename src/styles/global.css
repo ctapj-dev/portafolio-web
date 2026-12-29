@@ -143,6 +143,7 @@ a:hover {
 }
 
 .rol {
+  margin-bottom: 0.4rem;
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -494,6 +495,21 @@ a:hover {
   border-top: 1px solid var(--linea);
 }
 
+.experiencia .principal {
+  padding-block: 0.9rem;
+  border-color: var(--azul);
+}
+
+.principal strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.principal p,
+.apoyo {
+  color: var(--suave);
+}
+
 .registro {
   display: grid;
   gap: 1.25rem;
@@ -517,6 +533,12 @@ a:hover {
   padding-bottom: 0.6rem;
   font-size: 1rem;
   font-weight: 600;
+}
+
+.emisor {
+  display: block;
+  color: var(--suave);
+  font-weight: 400;
 }
 
 .emisores li {

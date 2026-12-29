@@ -12,7 +12,7 @@ const iso = (fecha: string) => fecha.split('/').reverse().join('-');
   <section class="intro">
     <h1>{perfil.nombre}</h1>
     <div>
-      <p class="rol">{perfil.rol}</p>
+      <p class="rol">{perfil.rol} · {perfil.especialidad}</p>
       <p class="presentacion">{perfil.presentacion}</p>
       <ul class="enlaces">
         {enlacesVisibles.map(({ nombre, url }) => <li><a href={url} rel="me noopener">{nombre}</a></li>)}
@@ -42,7 +42,11 @@ const iso = (fecha: string) => fecha.split('/').reverse().join('-');
     <div class="experiencia">
       <h3>{experiencia.titulo}</h3>
       <p class="periodo">{experiencia.periodo}</p>
-      <ul>{experiencia.funciones.map((f) => <li>{f}</li>)}</ul>
+      <ul>
+        <li class="principal"><strong>{experiencia.principal.titulo}</strong><p>{experiencia.principal.detalle}</p></li>
+        {experiencia.funciones.map((f) => <li>{f}</li>)}
+        <li class="apoyo">{experiencia.apoyo}</li>
+      </ul>
     </div>
     <div>
       <h3>{interfaz.formacion}</h3>
@@ -56,7 +60,7 @@ const iso = (fecha: string) => fecha.split('/').reverse().join('-');
       <div class="emisores">
         {perfil.certificaciones.map((c) => (
           <section>
-            <h4>{c.emisor}</h4>
+            <h4>{c.area}<span class="emisor">{c.emisor}</span></h4>
             <ul>
               {c.credenciales.map((x) => (
                 <li>
