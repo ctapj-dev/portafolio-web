@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Capas from '../components/Capas.astro';
 import Diagrama from '../components/Diagrama.astro';
 import { enlacesVisibles, interfaz, perfil, proyectos } from '../data/profile';
 import { ruta } from '../lib/ruta';
 const { experiencia } = perfil;
+const iso = (fecha: string) => fecha.split('/').reverse().join('-');
 ---
 
 <Base>
@@ -30,6 +32,7 @@ const { experiencia } = perfil;
           <span class="leer" aria-hidden="true">{interfaz.verCaso}</span>
         </div>
         <Diagrama tipo={p.diagrama} />
+        {p.capas && <Capas capas={p.capas} />}
       </article>
     ))}
   </section>
@@ -47,13 +50,29 @@ const { experiencia } = perfil;
         {perfil.formacion.map((f) => <div><dt>{f.titulo}</dt><dd>{f.detalle}</dd></div>)}
       </dl>
     </div>
-    <div>
+    <div class="certificaciones">
       <h3>{interfaz.certificaciones}</h3>
-      <dl class="registro">
+      <p class="periodo">{interfaz.credenciales}</p>
+      <div class="emisores">
         {perfil.certificaciones.map((c) => (
-          <div><dt>{c.emisor}</dt>{c.nombres.map((n) => <dd>{n}</dd>)}</div>
+          <section>
+            <h4>{c.emisor}</h4>
+            <ul>
+              {c.credenciales.map((x) => (
+                <li>
+                  <a href={x.url} target="_blank" rel="noopener noreferrer">{x.nombre}</a>
+                  {x.emitida && (
+                    <span class="fechas">
+                      <span>{interfaz.emitida} <time datetime={iso(x.emitida)}>{x.emitida}</time></span>
+                      {x.vence && <span>{interfaz.vence} <time datetime={iso(x.vence)}>{x.vence}</time></span>}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
 </Base>

@@ -1,0 +1,26 @@
+---
+import type { Proyecto } from '../data/profile';
+interface Props {
+  capas: NonNullable<Proyecto['capas']>;
+  /** En la página del caso cada elemento propio lleva su explicación. */
+  detalle?: boolean;
+}
+const { capas, detalle = false } = Astro.props;
+const Titulo = detalle ? 'h3' : 'h4';
+---
+
+<section class:list={['capas', { detallada: detalle }]}>
+  {detalle ? <h2>{capas.titulo}</h2> : <p class="capas-titulo">{capas.titulo}</p>}
+  <div class="capa">
+    <Titulo>{capas.base.titulo}</Titulo>
+    <ul>{capas.base.items.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="capa propia">
+    <Titulo>{capas.propia.titulo}</Titulo>
+    <ul>
+      {capas.propia.items.map((x) => (
+        <li>{detalle ? <><strong>{x.nombre}</strong><p>{x.detalle}</p></> : x.nombre}</li>
+      ))}
+    </ul>
+  </div>
+</section>

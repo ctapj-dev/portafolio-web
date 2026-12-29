@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Capas from '../../components/Capas.astro';
 import Diagrama from '../../components/Diagrama.astro';
 import { interfaz, proyectos } from '../../data/profile';
 import { ruta } from '../../lib/ruta';
@@ -23,6 +24,8 @@ const { proyecto: p, siguiente } = Astro.props;
     </header>
 
     <Diagrama tipo={p.diagrama} />
+
+    {p.capas && <Capas capas={p.capas} detalle />}
 
     <div class="cuerpo">
       <div class="secciones">

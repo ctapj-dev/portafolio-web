@@ -8,6 +8,7 @@ Vitrina técnica personal donde documento mis proyectos, laboratorios y automati
 
 Todo el texto, las certificaciones, los proyectos y los enlaces están en [`src/data/profile.ts`](src/data/profile.ts).
 
+- **Certificación:** agregarla a `perfil.certificaciones` con nombre oficial, fechas en DD/MM/AAAA y enlace público.
 - **LinkedIn:** la URL está en `enlaces.linkedin`. Si se deja vacía, el enlace no aparece.
 - **Proyecto nuevo:** agregar un objeto a `proyectos`. La portada, su página y el sitemap se generan solos.
 - **Repositorio de un proyecto:** el enlace se muestra al cambiar `repositorio.publico` a `true`.
@@ -20,7 +21,7 @@ No se publican credenciales, direcciones IP reales, dominios internos ni nombres
 ## Cómo está hecho
 
 - [Astro](https://astro.build) genera HTML estático. El sitio no envía JavaScript al navegador.
-- La tipografía Archivo se sirve desde el propio sitio; no hay recursos de terceros, analítica ni cookies.
+- Inter para textos y títulos, y JetBrains Mono para datos técnicos. Ambas se sirven desde el propio sitio; no hay recursos de terceros, analítica ni cookies.
 - Una política de seguridad de contenido (CSP) bloquea scripts, formularios y recursos externos.
 - Los diagramas son HTML y CSS, y se adaptan al ancho de la pantalla.
 
