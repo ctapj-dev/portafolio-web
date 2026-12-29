@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Diagrama from '../components/Diagrama.astro';
+import { enlacesVisibles, interfaz, perfil, proyectos } from '../data/profile';
+import { ruta } from '../lib/ruta';
+const { experiencia } = perfil;
+---
+
+<Base>
+  <section class="intro">
+    <h1>{perfil.nombre}</h1>
+    <div>
+      <p class="rol">{perfil.rol}</p>
+      <p class="presentacion">{perfil.presentacion}</p>
+      <ul class="enlaces">
+        {enlacesVisibles.map(({ nombre, url }) => <li><a href={url} rel="me noopener">{nombre}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="proyectos" aria-labelledby="t-proyectos">
+    <h2 id="t-proyectos" class="titulo-seccion">{interfaz.proyectos}</h2>
+    {proyectos.map((p) => (
+      <article class="caso">
+        <div class="caso-texto">
+          <p class="meta"><span>{p.tipo}</span><span class:list={['estado', { activo: p.estado === 'En desarrollo' }]}>{p.estado}</span></p>
+          <h3><a href={ruta(`proyectos/${p.slug}/`)}>{p.nombre}</a></h3>
+          <p>{p.resumen}</p>
+          <p class="stack">{p.stack.slice(0, 4).join(', ')}</p>
+          <span class="leer" aria-hidden="true">{interfaz.verCaso}</span>
+        </div>
+        <Diagrama tipo={p.diagrama} />
+      </article>
+    ))}
+  </section>
+
+  <section id="perfil" class="perfil" aria-labelledby="t-perfil">
+    <h2 id="t-perfil" class="titulo-seccion">{interfaz.perfil}</h2>
+    <div class="experiencia">
+      <h3>{experiencia.titulo}</h3>
+      <p class="periodo">{experiencia.periodo}</p>
+      <ul>{experiencia.funciones.map((f) => <li>{f}</li>)}</ul>
+    </div>
+    <div>
+      <h3>{interfaz.formacion}</h3>
+      <dl class="registro">
+        {perfil.formacion.map((f) => <div><dt>{f.titulo}</dt><dd>{f.detalle}</dd></div>)}
+      </dl>
+    </div>
+    <div>
+      <h3>{interfaz.certificaciones}</h3>
+      <dl class="registro">
+        {perfil.certificaciones.map((c) => (
+          <div><dt>{c.emisor}</dt>{c.nombres.map((n) => <dd>{n}</dd>)}</div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>

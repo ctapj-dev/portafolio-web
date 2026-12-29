@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { enlacesVisibles, interfaz, perfil, sitio } from '../data/profile';
+import { ruta } from '../lib/ruta';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  tipo?: 'website' | 'article';
+  indexar?: boolean;
+}
+const { titulo, descripcion = sitio.descripcion, tipo = 'website', indexar = true } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${perfil.nombre}` : sitio.titulo;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL(ruta('og.png'), Astro.site);
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nombre,
+  jobTitle: perfil.rol,
+  url: new URL(ruta(), Astro.site).href,
+  sameAs: enlacesVisibles.map(({ url }) => url),
+};
+const csp =
+  "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0f191e" />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href={ruta('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={ruta('sitemap.xml')} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={perfil.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={sitio.titulo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{interfaz.saltar}</a>
+    <header class="cabecera marco">
+      <a class="marca" href={ruta()}>{perfil.nombre}</a>
+      <nav aria-label={interfaz.navegacion}>
+        <a href={ruta('#proyectos')}>{interfaz.proyectos}</a>
+        <a href={ruta('#perfil')}>{interfaz.perfil}</a>
+      </nav>
+    </header>
+    <main id="contenido" class="marco"><slot /></main>
+    <footer class="pie marco">
+      <span>{perfil.nombre}, {perfil.rol}</span>
+      <ul>
+        {enlacesVisibles.map(({ nombre, url }) => <li><a href={url} rel="me noopener">{nombre}</a></li>)}
+      </ul>
+    </footer>
+  </body>
+</html>

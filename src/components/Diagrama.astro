@@ -1,0 +1,9 @@
+---
+import type { Proyecto } from '../data/profile';
+import DiagramaRotacion from './DiagramaRotacion.astro';
+import DiagramaTicket from './DiagramaTicket.astro';
+const { tipo } = Astro.props as { tipo?: Proyecto['diagrama'] };
+---
+
+{tipo === 'rotacion' && <DiagramaRotacion />}
+{tipo === 'ticket' && <DiagramaTicket />}
