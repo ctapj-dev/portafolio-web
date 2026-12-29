@@ -1,0 +1,16 @@
+---
+import { interfaz, type GrupoCredenciales } from '../data/profile';
+type Props = GrupoCredenciales['credenciales'][number];
+const { nombre, emitida, vence, url } = Astro.props;
+const iso = (fecha: string) => fecha.split('/').reverse().join('-');
+---
+
+<li>
+  <a href={url} target="_blank" rel="noopener noreferrer">{nombre}</a>
+  {emitida && (
+    <span class="fechas">
+      <span>{interfaz.emitida} <time datetime={iso(emitida)}>{emitida}</time></span>
+      {vence && <span>{interfaz.vence} <time datetime={iso(vence)}>{vence}</time></span>}
+    </span>
+  )}
+</li>

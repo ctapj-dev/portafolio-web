@@ -35,7 +35,8 @@ export interface GrupoCredenciales {
   /** Dominio que agrupa las credenciales en la portada. */
   area: string;
   emisor: string;
-  credenciales: { nombre: string; emitida?: string; vence?: string; url: string }[];
+  /** Con `plegada: true` la credencial queda dentro de «Ver N más». */
+  credenciales: { nombre: string; emitida?: string; vence?: string; url: string; plegada?: boolean }[];
 }
 
 export const sitio = {
@@ -116,6 +117,7 @@ export const perfil = {
           nombre: 'Introduction to IoT',
           emitida: '10/08/2026',
           url: 'https://www.credly.com/badges/dd6e489d-99c2-47f9-a0c3-feb962d811c1/',
+          plegada: true,
         },
         {
           nombre: 'Cyber Threat Management',
@@ -126,6 +128,7 @@ export const perfil = {
           nombre: 'Cybersecurity Essentials',
           emitida: '19/06/2024',
           url: 'https://www.credly.com/badges/4098691b-4d63-4121-a58f-f663f1342932/',
+          plegada: true,
         },
         {
           nombre: 'CCNA: Enterprise Networking, Security, and Automation',
@@ -136,6 +139,7 @@ export const perfil = {
           nombre: 'Network Security',
           emitida: '21/10/2023',
           url: 'https://www.credly.com/badges/075454dd-e31b-470d-b014-1562771968c6/',
+          plegada: true,
         },
         {
           nombre: 'CCNA: Switching, Routing, and Wireless Essentials',
@@ -365,6 +369,7 @@ export const interfaz = {
   credenciales: 'Cada nombre abre su credencial verificable en otra pestaña.',
   emitida: 'Emitida',
   vence: 'Vence',
+  verMas: (n: number) => `Ver ${n} más`,
   verCaso: 'Leer el caso',
   rol: 'Mi rol',
   stack: 'Tecnologías',
