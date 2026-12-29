@@ -370,7 +370,6 @@ export const diagramas = {
 export const interfaz = {
   saltar: 'Saltar al contenido',
   navegacion: 'Navegación principal',
-  inicio: 'Inicio',
   proyectos: 'Proyectos',
   perfil: 'Perfil',
   formacion: 'Formación',
@@ -382,7 +381,6 @@ export const interfaz = {
   verCaso: 'Leer el caso',
   rol: 'Mi rol',
   stack: 'Tecnologías',
-  estado: 'Estado',
   repositorio: 'Repositorio',
   repositorioPrivado: 'Privado',
   verRepositorio: 'Ver en GitHub',
