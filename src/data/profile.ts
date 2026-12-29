@@ -20,9 +20,20 @@ export interface Proyecto {
   stack: string[];
   /** Diagrama propio del caso. Omitir si el proyecto no tiene uno. */
   diagrama?: 'rotacion' | 'ticket';
+  /** Qué aporta la herramienta base y qué es desarrollo propio. La portada muestra solo los nombres. */
+  capas?: {
+    titulo: string;
+    base: { titulo: string; items: string[] };
+    propia: { titulo: string; items: { nombre: string; detalle: string }[] };
+  };
   secciones: { titulo: string; parrafos?: string[]; lista?: string[] }[];
   /** El enlace al repositorio solo se muestra cuando `publico` es true. */
   repositorio: { url: string; publico: boolean };
+}
+
+export interface GrupoCredenciales {
+  emisor: string;
+  credenciales: { nombre: string; emitida?: string; vence?: string; url: string }[];
 }
 
 export const sitio = {
@@ -57,14 +68,81 @@ export const perfil = {
     },
     { titulo: 'Técnico en Ciberseguridad', detalle: 'Titulado.' },
   ],
+  /** Fechas en DD/MM/AAAA. `emitida` y `vence` son opcionales. */
   certificaciones: [
-    { emisor: 'INE Security', nombres: ['eJPTv2'] },
+    {
+      emisor: 'INE Security',
+      credenciales: [
+        {
+          nombre: 'eJPTv2',
+          url: 'https://certs.ine.com/cdd2dea3-46b1-4a18-80aa-0f8f6d04481b#acc.1upFerYf',
+        },
+      ],
+    },
     {
       emisor: 'Darktrace',
-      nombres: ['Threat Visualizer Essentials', 'Cyber Analyst', 'Email'],
+      credenciales: [
+        {
+          nombre: 'Darktrace Threat Visualizer Security Practitioner',
+          emitida: '19/08/2025',
+          vence: '19/08/2028',
+          url: 'https://www.credly.com/badges/588af973-b619-40eb-8049-c05681e3fd70/',
+        },
+        {
+          nombre: 'Darktrace Cyber Analyst Professional',
+          emitida: '13/10/2025',
+          vence: '13/10/2028',
+          url: 'https://www.credly.com/badges/df75757b-d48d-4675-88a7-c3b6bfcfb948/',
+        },
+        {
+          nombre: 'Darktrace Email Practitioner',
+          emitida: '23/04/2026',
+          vence: '23/04/2029',
+          url: 'https://www.credly.com/badges/55573fb8-b88f-4739-87b7-9d065b888fff/',
+        },
+      ],
     },
-    { emisor: 'Cisco', nombres: ['Cyber Threat Management', 'Introduction to IoT'] },
-  ],
+    {
+      emisor: 'Cisco Networking Academy',
+      credenciales: [
+        {
+          nombre: 'Introduction to IoT',
+          emitida: '10/08/2026',
+          url: 'https://www.credly.com/badges/dd6e489d-99c2-47f9-a0c3-feb962d811c1/',
+        },
+        {
+          nombre: 'Cyber Threat Management',
+          emitida: '29/07/2026',
+          url: 'https://www.credly.com/badges/7751ec96-5cf3-43d7-ba4d-8608ddb900e0/',
+        },
+        {
+          nombre: 'Cybersecurity Essentials',
+          emitida: '19/06/2024',
+          url: 'https://www.credly.com/badges/4098691b-4d63-4121-a58f-f663f1342932/',
+        },
+        {
+          nombre: 'CCNA: Enterprise Networking, Security, and Automation',
+          emitida: '13/12/2023',
+          url: 'https://www.credly.com/badges/8c79e1ad-a539-4540-8e9d-a18dd6510d8f/',
+        },
+        {
+          nombre: 'Network Security',
+          emitida: '21/10/2023',
+          url: 'https://www.credly.com/badges/075454dd-e31b-470d-b014-1562771968c6/',
+        },
+        {
+          nombre: 'CCNA: Switching, Routing, and Wireless Essentials',
+          emitida: '21/10/2023',
+          url: 'https://www.credly.com/badges/a082bca5-5085-4f8d-850b-7e10658ba54b/',
+        },
+        {
+          nombre: 'CCNA: Introduction to Networks',
+          emitida: '22/06/2023',
+          url: 'https://www.credly.com/badges/be46ee66-3d65-423d-81e8-cf40a25e051e/',
+        },
+      ],
+    },
+  ] as GrupoCredenciales[],
 };
 
 export const enlaces = {
@@ -86,11 +164,59 @@ export const proyectos: Proyecto[] = [
     tipo: 'Proyecto',
     estado: 'En desarrollo',
     resumen:
-      'Bastión de acceso privilegiado para pymes, sin VPN, que cambia la contraseña del servidor cuando se cierra la última sesión.',
+      'Capa de automatización en Python sobre JumpServer Community: cambia las contraseñas tras cada uso, revoca los accesos vencidos y conserva la evidencia.',
     nota: 'Proyecto de título en desarrollo. Es una prueba de concepto de laboratorio, no un producto en producción.',
     rol: 'Arquitectura PAM, infraestructura en Azure y desarrollo Python/API, en un equipo de tres personas.',
     stack: ['JumpServer Community', 'Python', 'Microsoft Azure', 'Cloudflare Tunnel', 'Docker', 'SQLite', 'FastAPI', 'systemd'],
     diagrama: 'rotacion',
+    capas: {
+      titulo: 'Instalar JumpServer Community entrega un bastión. La automatización que lo rodea es desarrollo propio.',
+      base: {
+        titulo: 'Incluido en JumpServer Community',
+        items: [
+          'Acceso web a servidores, sin VPN',
+          'Doble factor (MFA)',
+          'Bóveda e inyección de credenciales',
+          'Grabación y auditoría de sesiones',
+          'Filtro de comandos',
+        ],
+      },
+      propia: {
+        titulo: 'Ingeniería propia: Python y systemd',
+        items: [
+          {
+            nombre: 'Rotación automática tras la sesión',
+            detalle:
+              'Cambia la contraseña en el servidor y en la bóveda mediante la API. Si la bóveda no acepta el cambio, intenta restaurar la anterior en el servidor. JumpServer reserva la rotación automática para su edición Enterprise.',
+          },
+          {
+            nombre: 'Coordinación de sesiones simultáneas',
+            detalle:
+              'Lleva el estado de cada sesión en SQLite y autoriza una sola rotación cuando no queda nadie conectado. Tras un reinicio, retoma lo que quedó a medias.',
+          },
+          {
+            nombre: 'Cumplimiento de accesos temporales (JIT)',
+            detalle:
+              'Detecta permisos vencidos, pide cerrar sus sesiones, comprueba el cierre y recién entonces revoca. Cada paso queda registrado.',
+          },
+          {
+            nombre: 'Retención de grabaciones',
+            detalle:
+              'Copia las grabaciones a Azure Blob Storage con huella SHA-256, sin duplicados y con un manifiesto por ejecución. La programación diaria está preparada, pero aún no se habilita.',
+          },
+          {
+            nombre: 'Panel operacional con heartbeat',
+            detalle:
+              'Muestra sesiones, rotaciones, accesos vencidos y retención en modo de solo lectura. Avisa si el servicio deja de dar señal por más de 60 segundos.',
+          },
+          {
+            nombre: 'Pruebas automatizadas',
+            detalle:
+              '17 pruebas cubren la coordinación, el acceso temporal y el ciclo del servicio, incluidos fallos y reinicios simulados.',
+          },
+        ],
+      },
+    },
     secciones: [
       {
         titulo: 'El problema',
@@ -107,21 +233,13 @@ export const proyectos: Proyecto[] = [
         ],
       },
       {
-        titulo: 'Lo que agrega ClaveCero',
-        parrafos: ['JumpServer Community guarda y usa credenciales, pero su rotación es manual. Un servicio en Python, conectado a su API, cubre esa parte:'],
-        lista: [
-          'Rotación coordinada: espera a que cierre la última sesión sobre la cuenta y recién entonces cambia la contraseña en el servidor y en la bóveda.',
-          'Acceso temporal (JIT): cada permiso tiene una hora de término. Al llegar, el servicio verifica el cierre de la sesión, revoca el permiso y coordina la rotación.',
-          'Panel local de solo lectura con sesiones, rotaciones y estado del servicio.',
-          'Copia de las grabaciones de sesión en almacenamiento privado de Azure, con verificación de integridad SHA-256.',
-        ],
-      },
-      {
         titulo: 'Decisiones de diseño',
         lista: [
           'De OCI a Azure: el diseño comenzó en Oracle Cloud, pero la ampliación de la cuenta quedó bloqueada y ponía en riesgo el calendario. El laboratorio se construyó en Microsoft Azure con la misma separación en dos subredes.',
           'Rotar al último cierre y no al primero: cambiar la clave apenas sale un operador puede interrumpir a otro que sigue trabajando.',
           'Hora de término fija: un permiso vence a la hora acordada aunque el operador haya entrado tarde, para que nadie extienda su acceso sin autorización.',
+          'Ante la duda, no dar por hecho: si JumpServer no confirma el cierre de una sesión, el permiso no se marca como revocado; queda registrado el fallo y se reintenta.',
+          'Tareas separadas: un error al rotar una contraseña no impide revisar los accesos vencidos en el mismo ciclo.',
         ],
       },
       {
@@ -130,13 +248,14 @@ export const proyectos: Proyecto[] = [
           'Dos operadores simultáneos sobre la misma cuenta produjeron una única rotación tras el último cierre, completada en 0,66 segundos.',
           'Una sesión con permiso vencido se cortó y la reconexión fue denegada.',
           'Los servicios volvieron a operar solos después de reiniciar la máquina.',
+          'El panel detectó la detención del servicio y volvió a marcarlo como saludable al restaurarlo.',
           'Una grabación archivada se recuperó con el mismo hash y se pudo reproducir.',
         ],
       },
       {
         titulo: 'Pendiente',
         lista: [
-          'Probar fallas provocadas en medio de una rotación.',
+          'Probar en el laboratorio las fallas en medio de una rotación, hoy cubiertas solo con pruebas simuladas.',
           'Validar el acceso a escritorios Windows (RDP) y a bases de datos.',
           'Restaurar el bastión desde un respaldo y medir cuánto tarda.',
         ],
@@ -199,8 +318,8 @@ export const diagramas = {
     sesion: 'Sesión activa',
     actual: 'Clave actual',
     nueva: 'Nueva',
-    primerCierre: 'Cierra A: se espera',
-    ultimoCierre: 'Cierra B: se rota',
+    primerCierre: 'Cierra A: espera',
+    ultimoCierre: 'Cierra B: rota',
   },
   ticket: {
     titulo: 'Del recorte al ticket, con datos ficticios',
@@ -236,6 +355,9 @@ export const interfaz = {
   perfil: 'Perfil',
   formacion: 'Formación',
   certificaciones: 'Certificaciones',
+  credenciales: 'Cada nombre abre su credencial verificable en otra pestaña.',
+  emitida: 'Emitida',
+  vence: 'Vence',
   verCaso: 'Leer el caso',
   rol: 'Mi rol',
   stack: 'Tecnologías',

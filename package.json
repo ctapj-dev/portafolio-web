@@ -13,7 +13,8 @@
     "verify": "node scripts/verificar.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "6.0.1",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
     "astro": "7.5.4"
   }
 }
