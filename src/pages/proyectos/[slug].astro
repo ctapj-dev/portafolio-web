@@ -27,6 +27,15 @@ const { proyecto: p, siguiente } = Astro.props;
 
     {p.capas && <Capas capas={p.capas} detalle />}
 
+    {p.imagen && (
+      <figure class="captura">
+        <a href={ruta(p.imagen.archivo)}>
+          <img src={ruta(p.imagen.archivo)} width={p.imagen.ancho} height={p.imagen.alto} alt={p.imagen.alt} loading="lazy" />
+        </a>
+        <figcaption>{p.imagen.pie}</figcaption>
+      </figure>
+    )}
+
     <div class="cuerpo">
       <div class="secciones">
         {p.secciones.map((s) => (

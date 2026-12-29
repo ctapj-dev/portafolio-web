@@ -20,6 +20,8 @@ export interface Proyecto {
   stack: string[];
   /** Diagrama propio del caso. Omitir si el proyecto no tiene uno. */
   diagrama?: 'rotacion' | 'ticket';
+  /** Captura del proyecto, guardada en public/. Solo con datos de ejemplo. */
+  imagen?: { archivo: string; ancho: number; alto: number; alt: string; pie: string };
   /** Qué aporta la herramienta base y qué es desarrollo propio. La portada muestra solo los nombres. */
   capas?: {
     titulo: string;
@@ -180,6 +182,13 @@ export const proyectos: Proyecto[] = [
     rol: 'Arquitectura PAM, infraestructura en Azure y desarrollo Python/API, en un equipo de tres personas.',
     stack: ['JumpServer Community', 'Python', 'Microsoft Azure', 'Cloudflare Tunnel', 'Docker', 'SQLite', 'FastAPI', 'systemd'],
     diagrama: 'rotacion',
+    imagen: {
+      archivo: 'clavecero-panel.webp',
+      ancho: 2240,
+      alto: 2516,
+      alt: 'Panel de ClaveCero con el servicio saludable, una sesión activa, un acceso temporal revocado, la actividad reciente, la última rotación y el estado de la retención.',
+      pie: 'Panel operacional de ClaveCero, con datos de ejemplo.',
+    },
     capas: {
       titulo: 'Instalar JumpServer Community entrega un bastión. La automatización que lo rodea es desarrollo propio.',
       base: {

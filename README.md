@@ -11,6 +11,7 @@ Todo el texto, las certificaciones, los proyectos y los enlaces están en [`src/
 - **Certificación:** agregarla a `perfil.certificaciones` con nombre oficial, fechas en DD/MM/AAAA y enlace público. Con `plegada: true` queda dentro de «Ver N más».
 - **LinkedIn:** la URL está en `enlaces.linkedin`. Si se deja vacía, el enlace no aparece.
 - **Proyecto nuevo:** agregar un objeto a `proyectos`. La portada, su página y el sitemap se generan solos.
+- **Captura de un proyecto:** guardarla en `public/` y completar `imagen`. Usar solo datos de ejemplo.
 - **Repositorio de un proyecto:** el enlace se muestra al cambiar `repositorio.publico` a `true`.
 - **Dominio propio:** cambiar `sitio.origen` y dejar `sitio.base` en `'/'`.
 
