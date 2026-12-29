@@ -1,0 +1,19 @@
+---
+import { diagramas } from '../data/profile';
+const d = diagramas.rotacion;
+---
+
+<figure class="diagrama">
+  <div class="rotacion">
+    <span class="fila f1">{d.filas.a}</span>
+    <span class="fila f2">{d.filas.b}</span>
+    <span class="fila f3">{d.filas.clave}</span>
+    <span class="barra sesion-a">{d.sesion}</span>
+    <span class="barra sesion-b">{d.sesion}</span>
+    <span class="barra clave-actual">{d.actual}</span>
+    <span class="barra clave-nueva">{d.nueva}</span>
+    <span class="cierre primero">{d.primerCierre}</span>
+    <span class="cierre ultimo">{d.ultimoCierre}</span>
+  </div>
+  <figcaption>{d.titulo}</figcaption>
+</figure>

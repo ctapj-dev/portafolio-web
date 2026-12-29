@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Diagrama from '../../components/Diagrama.astro';
+import { interfaz, proyectos } from '../../data/profile';
+import { ruta } from '../../lib/ruta';
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto, i) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto, siguiente: proyectos[(i + 1) % proyectos.length] },
+  }));
+}
+const { proyecto: p, siguiente } = Astro.props;
+---
+
+<Base titulo={p.nombre} descripcion={p.resumen} tipo="article">
+  <article class="detalle">
+    <header>
+      <p class="meta"><span>{p.tipo}</span><span class:list={['estado', { activo: p.estado === 'En desarrollo' }]}>{p.estado}</span></p>
+      <h1>{p.nombre}</h1>
+      <p class="presentacion">{p.resumen}</p>
+      <p class="nota">{p.nota}</p>
+    </header>
+
+    <Diagrama tipo={p.diagrama} />
+
+    <div class="cuerpo">
+      <div class="secciones">
+        {p.secciones.map((s) => (
+          <section>
+            <h2>{s.titulo}</h2>
+            {s.parrafos?.map((t) => <p>{t}</p>)}
+            {s.lista && <ul>{s.lista.map((t) => <li>{t}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+      <dl class="ficha">
+        <div><dt>{interfaz.rol}</dt><dd>{p.rol}</dd></div>
+        <div><dt>{interfaz.stack}</dt>{p.stack.map((t) => <dd>{t}</dd>)}</div>
+        <div>
+          <dt>{interfaz.repositorio}</dt>
+          <dd>{p.repositorio.publico ? <a href={p.repositorio.url} rel="noopener">{interfaz.verRepositorio}</a> : interfaz.repositorioPrivado}</dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+
+  {siguiente.slug !== p.slug && (
+    <a class="siguiente" href={ruta(`proyectos/${siguiente.slug}/`)}>
+      <span>{interfaz.siguiente}</span>{siguiente.nombre}
+    </a>
+  )}
+</Base>

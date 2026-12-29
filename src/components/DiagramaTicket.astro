@@ -1,0 +1,28 @@
+---
+import { diagramas } from '../data/profile';
+const { titulo, pasos, ticket } = diagramas.ticket;
+---
+
+<figure class="diagrama">
+  <ol class="flujo">
+    {pasos.map((p) => (
+      <li>
+        <span class="paso">{p.nombre}</span>
+        <pre>{p.texto}</pre>
+      </li>
+    ))}
+    <li class="salida">
+      <span class="paso">{ticket.nombre}</span>
+      <div class="ticket">
+        <strong>{ticket.alerta}</strong>
+        <dl>
+          {ticket.campos.map(([campo, valor]) => (
+            <div><dt>{campo}</dt><dd>{valor}</dd></div>
+          ))}
+        </dl>
+        <p>{ticket.pendiente}</p>
+      </div>
+    </li>
+  </ol>
+  <figcaption>{titulo}</figcaption>
+</figure>

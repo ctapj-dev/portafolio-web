@@ -1,19 +1,51 @@
-# Portafolio web — Carlos Tapia
+# Portafolio web de Carlos Tapia
 
-Portafolio técnico personal enfocado en ingeniería informática, ciberseguridad, automatización y arquitectura cloud.
+Vitrina técnica personal donde documento mis proyectos, laboratorios y automatizaciones de ciberseguridad.
 
-## Estado
+**Sitio:** https://ctapj-dev.github.io/portafolio-web/
 
-Base visual inicial en construcción. Los casos publicados deben excluir credenciales, direcciones IP, tokens, datos de clientes y configuraciones sensibles.
+## Editar el contenido
 
-## Estructura
+Todo el texto, las certificaciones, los proyectos y los enlaces están en [`src/data/profile.ts`](src/data/profile.ts).
+
+- **LinkedIn:** la URL está en `enlaces.linkedin`. Si se deja vacía, el enlace no aparece.
+- **Proyecto nuevo:** agregar un objeto a `proyectos`. La portada, su página y el sitemap se generan solos.
+- **Repositorio de un proyecto:** el enlace se muestra al cambiar `repositorio.publico` a `true`.
+- **Dominio propio:** cambiar `sitio.origen` y dejar `sitio.base` en `'/'`.
+
+La imagen para redes sociales, `public/og.png`, es un archivo fijo y contiene el nombre y el área de trabajo.
+
+No se publican credenciales, direcciones IP reales, dominios internos ni nombres de clientes.
+
+## Cómo está hecho
+
+- [Astro](https://astro.build) genera HTML estático. El sitio no envía JavaScript al navegador.
+- La tipografía Archivo se sirve desde el propio sitio; no hay recursos de terceros, analítica ni cookies.
+- Una política de seguridad de contenido (CSP) bloquea scripts, formularios y recursos externos.
+- Los diagramas son HTML y CSS, y se adaptan al ancho de la pantalla.
 
 ```text
-portafolio-web/
-├── index.html              # Página principal y tarjetas de proyectos
-├── css/
-│   └── estilos.css         # Estilos globales
-├── js/
-│   └── datos_proyecto.js      # Catálogo de proyectos (en preparación)
-└── proyectos/
-    └── plantilla_proyecto.html # Base para fichas de proyectos
+src/data/profile.ts     contenido y configuración
+src/layouts/            estructura común, metadatos, Open Graph y CSP
+src/components/         diagramas de los casos
+src/pages/              portada, casos, 404 y sitemap
+scripts/verificar.mjs   revisión del sitio generado
+```
+
+## Desarrollo
+
+Requiere Node.js 22.23.4 o superior.
+
+```bash
+npm ci
+npm run dev
+npm run build && npm run verify
+```
+
+`verify` falla si hay enlaces internos rotos, rutas fuera de la subruta de GitHub Pages, metadatos faltantes o un correo electrónico publicado.
+
+## Despliegue
+
+[`publicar.yml`](.github/workflows/publicar.yml) construye y verifica cada Pull Request, y publica en GitHub Pages con cada cambio en `main`. Las acciones están fijadas por SHA.
+
+GitHub Pages debe tener **GitHub Actions** como origen en la configuración del repositorio. Con GitHub Free, el repositorio debe ser público.

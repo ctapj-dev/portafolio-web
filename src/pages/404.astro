@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { interfaz } from '../data/profile';
+import { ruta } from '../lib/ruta';
+---
+
+<Base titulo={interfaz.noEncontrada} indexar={false}>
+  <section class="detalle">
+    <h1>{interfaz.noEncontrada}</h1>
+    <p class="presentacion">{interfaz.noEncontradaDetalle}</p>
+    <p><a href={ruta()}>{interfaz.volver}</a></p>
+  </section>
+</Base>
