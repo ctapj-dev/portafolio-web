@@ -143,6 +143,7 @@ a:hover {
 }
 
 .rol {
+  margin-bottom: 0.4rem;
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -174,7 +175,8 @@ a:hover {
 }
 
 #proyectos,
-#perfil {
+#perfil,
+#certificaciones {
   scroll-margin-top: 1.5rem;
 }
 
@@ -494,6 +496,21 @@ a:hover {
   border-top: 1px solid var(--linea);
 }
 
+.experiencia .principal {
+  padding-block: 0.9rem;
+  border-color: var(--azul);
+}
+
+.principal strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.principal p,
+.apoyo {
+  color: var(--suave);
+}
+
 .registro {
   display: grid;
   gap: 1.25rem;
@@ -519,6 +536,12 @@ a:hover {
   font-weight: 600;
 }
 
+.emisor {
+  display: block;
+  color: var(--suave);
+  font-weight: 400;
+}
+
 .emisores li {
   display: grid;
   gap: 0.1rem 1.5rem;
@@ -530,6 +553,21 @@ a:hover {
 .emisores li a {
   justify-self: start;
   text-decoration-color: var(--azul-hondo);
+}
+
+.emisores details {
+  border-top: 1px solid var(--linea);
+}
+
+.emisores summary {
+  width: max-content;
+  padding-block: 0.6rem;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+.emisores summary:hover {
+  color: var(--texto);
 }
 
 .fechas {

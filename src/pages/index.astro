@@ -1,18 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Capas from '../components/Capas.astro';
+import Credencial from '../components/Credencial.astro';
 import Diagrama from '../components/Diagrama.astro';
 import { enlacesVisibles, interfaz, perfil, proyectos } from '../data/profile';
 import { ruta } from '../lib/ruta';
 const { experiencia } = perfil;
-const iso = (fecha: string) => fecha.split('/').reverse().join('-');
+const certificaciones = perfil.certificaciones.map((c) => ({
+  ...c,
+  visibles: c.credenciales.filter((x) => !x.plegada),
+  plegadas: c.credenciales.filter((x) => x.plegada),
+}));
 ---
 
 <Base>
   <section class="intro">
     <h1>{perfil.nombre}</h1>
     <div>
-      <p class="rol">{perfil.rol}</p>
+      <p class="rol">{perfil.rol} · {perfil.especialidad}</p>
       <p class="presentacion">{perfil.presentacion}</p>
       <ul class="enlaces">
         {enlacesVisibles.map(({ nombre, url }) => <li><a href={url} rel="me noopener">{nombre}</a></li>)}
@@ -42,7 +47,11 @@ const iso = (fecha: string) => fecha.split('/').reverse().join('-');
     <div class="experiencia">
       <h3>{experiencia.titulo}</h3>
       <p class="periodo">{experiencia.periodo}</p>
-      <ul>{experiencia.funciones.map((f) => <li>{f}</li>)}</ul>
+      <ul>
+        <li class="principal"><strong>{experiencia.principal.titulo}</strong><p>{experiencia.principal.detalle}</p></li>
+        {experiencia.funciones.map((f) => <li>{f}</li>)}
+        <li class="apoyo">{experiencia.apoyo}</li>
+      </ul>
     </div>
     <div>
       <h3>{interfaz.formacion}</h3>
@@ -50,26 +59,20 @@ const iso = (fecha: string) => fecha.split('/').reverse().join('-');
         {perfil.formacion.map((f) => <div><dt>{f.titulo}</dt><dd>{f.detalle}</dd></div>)}
       </dl>
     </div>
-    <div class="certificaciones">
+    <div id="certificaciones" class="certificaciones">
       <h3>{interfaz.certificaciones}</h3>
       <p class="periodo">{interfaz.credenciales}</p>
       <div class="emisores">
-        {perfil.certificaciones.map((c) => (
+        {certificaciones.map((c) => (
           <section>
-            <h4>{c.emisor}</h4>
-            <ul>
-              {c.credenciales.map((x) => (
-                <li>
-                  <a href={x.url} target="_blank" rel="noopener noreferrer">{x.nombre}</a>
-                  {x.emitida && (
-                    <span class="fechas">
-                      <span>{interfaz.emitida} <time datetime={iso(x.emitida)}>{x.emitida}</time></span>
-                      {x.vence && <span>{interfaz.vence} <time datetime={iso(x.vence)}>{x.vence}</time></span>}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <h4>{c.area}<span class="emisor">{c.emisor}</span></h4>
+            <ul>{c.visibles.map((x) => <Credencial {...x} />)}</ul>
+            {c.plegadas.length > 0 && (
+              <details>
+                <summary>{interfaz.verMas(c.plegadas.length)}</summary>
+                <ul>{c.plegadas.map((x) => <Credencial {...x} />)}</ul>
+              </details>
+            )}
           </section>
         ))}
       </div>
